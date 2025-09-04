@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>SWOT INPUTS</title>
+    <style>
+        h1{
+        color: red;
+        }
+        input[type=text]
+        {
+                width: 300px;
+                padding: 10px;
+                margin: 8px 0;
+                display: inline-block;
+                border: 1px solid black;
+                border-radius: 4px;
+                box-sizing: border-box;
+        }
+
+        .form-row
+        {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        label
+        {
+            width: 120px;
+            font-weight: bold;
+        }
+        button
+        {
+            margin-left: 120px;
+            border:1px solid black
+            font-size: 16px
+            border-radius: 5px;
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+        <div>
+            <u><h1 class="slide-left" style="text-align: center" th:text="${message}"></h1></u>
+        </div>
+
+    <u><h3>Enter Two <b style="color: red">SWOT</b> Details Each:-</h3></u>
+
+    <form th:action="@{/addData}" method="post">
+        <div class="form-row">
+            <label style="text-align: left">Strengths:</label>
+                <label>
+                    <input type="text" name="strengths">
+                    <input type="text" name="strengths">
+                </label>
+        </div>
+        <br>
+
+            <div class="form-row">
+                <label style="text-align: left">Weakness: </label>
+                <label>
+                    <input type="text" name="weakness">
+                    <input type="text" name="weakness">
+                </label>
+            </div>
+        <br>
+
+            <div class="form-row">
+                <label style="text-align: left">Opportunities: </label>
+                <label>
+                    <input type="text" name="opportunities">
+                    <input type="text" name="opportunities">
+                </label>
+            </div>
+        <br>
+
+            <div class="form-row">
+                <label style="text-align: left">Threats: </label>
+                <label>
+                    <input type="text" name="threats">
+                    <input type="text" name="threats">
+                </label>
+            </div>
+        <br>
+            <button type="submit">Analyze</button>
+
+    </form>
+</body>
+</html>

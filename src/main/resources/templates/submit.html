@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>SWOT DETAILS</title>
+    <style>
+        table{
+                width:100%;
+                margin:auto;
+              }
+
+         th{   border:3px solid #333;
+                padding:10px;
+                color: black
+               }
+
+        td { border:1px solid #333;
+                padding:10px;
+                color: black
+               }
+        h2{ color: red}
+    </style>
+</head>
+<body>
+    <h2 style="text-align: center"><u>Show Matrix</u></h2>
+    <table>
+        <thead>
+        <tr>
+            <th>Strengths</th>
+            <th>Weakness</th>
+            <th>Opportunities</th>
+            <th>Threats</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><ul><li th:each="strength: ${strengths}" th:text="${strength}"></li></ul></td>
+            <td><ul><li th:each="weakness: ${weakness}" th:text="${weakness}"></li></ul></td>
+            <td><ul><li th:each="opportunities: ${opportunities}" th:text="${opportunities}"></li></ul></td>
+            <td><ul><li th:each="threats: ${threats}" th:text="${threats}"></li></ul></td>
+        </tr>
+        </tbody>
+    </table>
+        <h3 th:if="${suggestion != null}" style="text-align:center; margin-top:20px;">
+        <span th:text="'Suggestion: ' + ${suggestion}"></span>
+    </h3>
+</body>
+</html>
